@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: theme(colors.border);
+  }
+  
+  body {
+    background-color: theme(colors.bg);
+    color: theme(colors.text);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  
+  .animate-slide-in {
+    animation: slide-in 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .grid-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-border rounded-lg p-lg shadow-card hover:shadow-cardHover transition-all duration-base ease-custom;
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-primaryHover text-white px-lg py-sm rounded-md font-medium shadow-button transition-all duration-base ease-custom;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface hover:bg-surfaceHover border border-border text-text px-lg py-sm rounded-md font-medium transition-all duration-base ease-custom;
+  }
+  
+  .chain-badge {
+    @apply inline-flex items-center px-sm py-xs rounded-full text-xs font-medium;
+  }
+  
+  .tax-metric {
+    @apply text-2xl font-bold tracking-tight;
+  }
+  
+  .status-indicator {
+    @apply w-2 h-2 rounded-full;
+  }
+}
